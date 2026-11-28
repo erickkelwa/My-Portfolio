@@ -1,515 +1,484 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Erick Kelwa - Senior Software Developer Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Erick Kelwa Vugono – CV</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      color: #2d2d2d;
+      line-height: 1.6;
+    }
 
-    <!-- Bootstrap & Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    .page {
+      max-width: 860px;
+      margin: 40px auto;
+      background: #fff;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+      border-radius: 4px;
+      overflow: hidden;
+    }
 
-    <style>
-        :root {
-            --primary: #0a192f;
-            --secondary: #112240;
-            --accent: #64ffda;
-            --text-main: #ccd6f6;
-            --text-heading: #e6f1ff;
-            --text-muted: #8892b0;
-            --white: #ffffff;
-            --bg-body: #f8fafc;
-            --card-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.2);
-        }
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      color: #fff;
+      padding: 44px 48px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
 
-        body {
-            background-color: var(--bg-body);
-            font-family: 'Inter', sans-serif;
-            color: #2d3748;
-            line-height: 1.6;
-            padding: 40px 0;
-        }
+    .header-left h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
 
-        .resume-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: var(--white);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid #edf2f7;
-        }
+    .header-left .title {
+      margin-top: 8px;
+      font-size: 1rem;
+      color: #53d8fb;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
 
-        /* Top Header Aesthetic */
-        .profile-header {
-            background: var(--primary);
-            padding: 60px 50px;
-            color: var(--white);
-            position: relative;
-        }
+    .header-right {
+      text-align: right;
+      font-size: 0.85rem;
+      line-height: 2;
+      color: #cdd9e5;
+    }
 
-        .profile-header h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 3.5rem;
-            font-weight: 700;
-            letter-spacing: -1px;
-            margin-bottom: 5px;
-            color: var(--text-heading);
-        }
+    .header-right a {
+      color: #53d8fb;
+      text-decoration: none;
+    }
 
-        .profile-header .title-badge {
-            background: rgba(100, 255, 218, 0.1);
-            color: var(--accent);
-            padding: 4px 12px;
-            border-radius: 4px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            display: inline-block;
-            margin-bottom: 20px;
-        }
+    .header-right a:hover { text-decoration: underline; }
 
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 25px;
-            font-size: 0.95rem;
-            color: var(--text-muted);
-        }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
 
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+    .contact-item svg { flex-shrink: 0; }
 
-        .contact-item i {
-            color: var(--accent);
-            font-size: 1.1rem;
-        }
+    /* ── BODY LAYOUT ── */
+    .body {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 600px;
+    }
 
-        .contact-item a {
-            color: inherit;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
+    /* ── SIDEBAR ── */
+    .sidebar {
+      background: #f7f8fc;
+      padding: 36px 24px;
+      border-right: 1px solid #e8eaf0;
+    }
 
-        .contact-item a:hover {
-            color: var(--accent);
-        }
+    .sidebar-section { margin-bottom: 32px; }
 
-        /* Content Sections */
-        .content-body {
-            padding: 50px;
-        }
+    .sidebar-section h3 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #0f3460;
+      border-bottom: 2px solid #53d8fb;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
 
-        .section-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 25px;
-            margin-top: 40px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+    /* Skills */
+    .skill-group { margin-bottom: 14px; }
+    .skill-group .skill-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #2d2d2d;
+      margin-bottom: 4px;
+    }
 
-        .section-title:first-of-type {
-            margin-top: 0;
-        }
+    .skill-bar {
+      height: 5px;
+      background: #e0e3ec;
+      border-radius: 10px;
+      overflow: hidden;
+    }
 
-        .section-title i {
-            color: var(--primary);
-            background: #f1f5f9;
-            width: 36px;
-            height: 36px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            font-size: 1.1rem;
-        }
+    .skill-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0f3460, #53d8fb);
+      border-radius: 10px;
+    }
 
-        .summary-box {
-            font-size: 1.05rem;
-            color: #4a5568;
-            margin-bottom: 40px;
-            position: relative;
-            padding-left: 20px;
-            border-left: 4px solid var(--accent);
-        }
+    /* Languages */
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      margin-bottom: 6px;
+      color: #444;
+    }
 
-        /* Experience Items */
-        .exp-item {
-            margin-bottom: 30px;
-            padding-left: 20px;
-            border-left: 2px solid #e2e8f0;
-            position: relative;
-        }
+    .lang-level {
+      color: #0f3460;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
 
-        .exp-item::before {
-            content: '';
-            position: absolute;
-            left: -7px;
-            top: 5px;
-            width: 12px;
-            height: 12px;
-            background: var(--white);
-            border: 2px solid var(--primary);
-            border-radius: 50%;
-        }
+    /* Education */
+    .edu-degree {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
 
-        .exp-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 5px;
-        }
+    .edu-school {
+      font-size: 0.82rem;
+      color: #0f3460;
+      font-weight: 600;
+      margin-top: 2px;
+    }
 
-        .exp-role {
-            font-weight: 700;
-            font-size: 1.15rem;
-            color: var(--primary);
-        }
+    .edu-year {
+      font-size: 0.78rem;
+      color: #888;
+      margin-top: 2px;
+    }
 
-        .exp-date {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            background: #f8fafc;
-            padding: 2px 10px;
-            border-radius: 20px;
-            border: 1px solid #e2e8f0;
-        }
+    /* ── MAIN ── */
+    .main {
+      padding: 36px 40px;
+    }
 
-        .exp-company {
-            color: #2563eb;
-            font-weight: 600;
-            margin-bottom: 10px;
-            font-size: 1rem;
-        }
+    .section { margin-bottom: 34px; }
 
-        .exp-desc {
-            list-style: none;
-            padding-left: 0;
-        }
+    .section h2 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #0f3460;
+      border-bottom: 2px solid #53d8fb;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+    }
 
-        .exp-desc li {
-            position: relative;
-            padding-left: 20px;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-            color: #4a5568;
-        }
+    /* Summary */
+    .summary p {
+      font-size: 0.9rem;
+      color: #444;
+      line-height: 1.75;
+    }
 
-        .exp-desc li::before {
-            content: '▹';
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-            font-weight: bold;
-        }
+    /* Projects */
+    .project-card {
+      border: 1px solid #e4e7f0;
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      position: relative;
+      transition: box-shadow 0.2s;
+    }
 
-        /* Skills Grid */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
+    .project-card:hover { box-shadow: 0 2px 12px rgba(15,52,96,0.1); }
 
-        .skill-group h5 {
-            font-weight: 700;
-            font-size: 1rem;
-            color: var(--primary);
-            margin-bottom: 15px;
-        }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #0f3460, #53d8fb);
+      border-radius: 8px 0 0 8px;
+    }
 
-        .skill-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
 
-        .skill-badge {
-            background: #f1f5f9;
-            color: var(--primary);
-            padding: 6px 14px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            border: 1px solid #e2e8f0;
-        }
+    .project-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a2e;
+    }
 
-        /* Buttons & Utility */
-        .btn-modern {
-            border-radius: 50px;
-            padding: 10px 25px;
-            font-weight: 600;
-            transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.85rem;
-        }
+    .project-link {
+      font-size: 0.75rem;
+      color: #0f3460;
+      text-decoration: none;
+      background: #eef2ff;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
 
-        .btn-primary-custom {
-            background: var(--primary);
-            color: var(--white);
-            border: none;
-            box-shadow: 0 10px 20px -10px rgba(2, 12, 27, 0.5);
-        }
+    .project-link:hover { background: #d8e0ff; }
 
-        .btn-primary-custom:hover {
-            background: var(--accent);
-            color: var(--primary);
-            transform: translateY(-2px);
-        }
+    .project-desc {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
 
-        .no-print {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 1000;
-        }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
 
-        @media print {
-            body {
-                background: white;
-                padding: 0;
-            }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: #e8f4fd;
+      color: #0f3460;
+      padding: 2px 10px;
+      border-radius: 20px;
+      border: 1px solid #c5dff5;
+    }
 
-            .resume-container {
-                box-shadow: none;
-                border: none;
-                max-width: 100%;
-            }
+    .project-meta {
+      font-size: 0.75rem;
+      color: #999;
+      margin-top: 8px;
+    }
 
-            .no-print {
-                display: none !important;
-            }
+    /* Print */
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; margin: 0; border-radius: 0; max-width: 100%; }
+    }
 
-            .profile-header {
-                background: #000 !important;
-                color: white !important;
-                -webkit-print-color-adjust: exact;
-            }
-
-            .title-badge {
-                border: 1px solid #ccc !important;
-            }
-
-            .content-body {
-                padding: 30px 0;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .profile-header {
-                padding: 40px 25px;
-                text-align: center;
-            }
-
-            .profile-header h1 {
-                font-size: 2.5rem;
-            }
-
-            .content-body {
-                padding: 30px 20px;
-            }
-
-            .exp-header {
-                flex-direction: column;
-                gap: 5px;
-            }
-        }
-    </style>
+    @media (max-width: 680px) {
+      .header { flex-direction: column; align-items: flex-start; }
+      .header-right { text-align: left; }
+      .contact-item { justify-content: flex-start; }
+      .body { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid #e8eaf0; }
+    }
+  </style>
 </head>
-
 <body>
-    <!-- Persistent Navigation (Floating Print Button) -->
-    <div class="no-print">
-        <button class="btn btn-modern btn-primary-custom" onclick="window.print()">
-            <i class="bi bi-printer-fill me-2"></i> Print to PDF
-        </button>
+<div class="page">
+
+  <!-- ══ HEADER ══ -->
+  <header class="header">
+    <div class="header-left">
+      <h1>Erick Kelwa<br>Vugono</h1>
+      <div class="title">Junior Full-Stack Developer</div>
     </div>
+    <div class="header-right">
+      <div class="contact-item">
+        <svg width="13" height="13" fill="none" stroke="#53d8fb" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+        <a href="mailto:erickkelwa9@gmail.com">erickkelwa9@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <svg width="13" height="13" fill="none" stroke="#53d8fb" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.86 19.86 0 013.09 4.18 2 2 0 015.07 2h3a2 2 0 012 1.72 12.07 12.07 0 00.57 2.57 2 2 0 01-.45 2.11L9.09 9.4a16 16 0 006.51 6.51l1-1.1a2 2 0 012.11-.45 12.07 12.07 0 002.57.57A2 2 0 0122 16.92z"/></svg>
+        +254 728 664 792
+      </div>
+      <div class="contact-item">
+        <svg width="13" height="13" fill="none" stroke="#53d8fb" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        <a href="https://github.com/erickkelwa" target="_blank">github.com/erickkelwa</a>
+      </div>
+      <div class="contact-item">
+        <svg width="13" height="13" fill="#53d8fb" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <a href="https://www.linkedin.com/in/erick-kelwa-2b39593b4" target="_blank">linkedin.com/in/erick-kelwa</a>
+      </div>
+      <div class="contact-item">
+        <svg width="13" height="13" fill="none" stroke="#53d8fb" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Nairobi, Kenya
+      </div>
+    </div>
+  </header>
 
-    <div class="resume-container">
-        <!-- Header Section -->
-        <header class="profile-header">
-            <div class="title-badge">Software Developer</div>
-            <h1>Erick Kelwa</h1>
+  <!-- ══ BODY ══ -->
+  <div class="body">
 
-            <div class="contact-grid">
-                <div class="contact-item">
-                    <i class="bi bi-geo-alt"></i>
-                    <span>Nairobi, Kenya</span>
-                </div>
-                <div class="contact-item">
-                    <i class="bi bi-telephone"></i>
-                    <span>+254 728 664 792</span>
-                </div>
-                <div class="contact-item">
-                    <i class="bi bi-envelope"></i>
-                    <a href="mailto:erickkelwa9@gmail.com">erickkelwa9@gmail.com</a>
-                </div>
-                <div class="contact-item">
-                    <i class="bi bi-globe"></i>
-                    <a href="index.html">erickkelwa.dev</a>
-                </div>
-            </div>
-        </header>
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
 
-        <div class="content-body">
-            <!-- Professional Summary -->
-            <h4 class="section-title">
-                <i class="bi bi-person-circle"></i> Professional Summary
-            </h4>
-            <div class="summary-box">
-                A dedicated and detail-oriented Software Developer with strong skills in front-end and full-stack
-                development. I combine technical expertise with excellent communication, analytical thinking, and
-                problem-solving skills. I excel in creating clean,
-                functional, and user-centered digital solutions while continuously learning and adapting to modern
-                technologies.
-            </div>
+      <!-- Skills -->
+      <div class="sidebar-section">
+        <h3>Technical Skills</h3>
 
-            <!-- Featured Experience -->
-            <h4 class="section-title">
-                <i class="bi bi-briefcase"></i> Professional Experience
-            </h4>
-
-            <div class="exp-item">
-                <div class="exp-header">
-                    <div class="exp-role">Software Developer Intern</div>
-                    <span class="exp-date">2025 – Present</span>
-                </div>
-                <div class="exp-company">Tech Innovators Ltd.</div>
-                <ul class="exp-desc">
-                    <li>Develop web applications using HTML, CSS, JavaScript, and backend APIs.</li>
-                    <li>Collaborate with teams to enhance user experience and application performance.</li>
-                    <li>Assist in debugging, testing, and maintaining code quality.</li>
-                </ul>
-            </div>
-
-            <div class="exp-item">
-                <div class="exp-header">
-                    <div class="exp-role">Freelance Web Developer</div>
-                    <span class="exp-date">2024</span>
-                </div>
-                <div class="exp-company">Self-Employed</div>
-                <ul class="exp-desc">
-                    <li>Designed and developed responsive websites for small businesses using modern stack.</li>
-                    <li>Delivered production-ready websites aligned with client requirements.</li>
-                    <li>Enhanced client communication through clear planning and project updates.</li>
-                </ul>
-            </div>
-
-
-            <!-- Highlighted Projects -->
-            <h4 class="section-title">
-                <i class="bi bi-rocket-takeoff"></i> Technical Projects
-            </h4>
-
-            <div class="exp-item">
-                <div class="exp-header">
-                    <div class="exp-role">EduPortal Kenya | Admission System</div>
-                    <span class="exp-date">2026</span>
-                </div>
-                <ul class="exp-desc">
-                    <li>Developed a comprehensive application portal for multiple institutions.</li>
-                    <li>Integrated dark/light mode and interactive registration flows with 100% accessibility.</li>
-                </ul>
-            </div>
-
-            <div class="exp-item">
-                <div class="exp-header">
-                    <div class="exp-role">ECO-SHOP | Sustainable E-Commerce</div>
-                    <span class="exp-date">2026</span>
-                </div>
-                <ul class="exp-desc">
-                    <li>Built a minimalist sustainable luxury platform with complex product management.</li>
-                    <li>Implemented community selling features and real-time inventory tracking.</li>
-                </ul>
-            </div>
-
-            <div class="exp-item">
-                <div class="exp-header">
-                    <div class="exp-role">Sitambili FC | Football Club Website</div>
-                    <span class="exp-date">2026</span>
-                </div>
-                <ul class="exp-desc">
-                    <li>Developed a premium website for a local football club with dynamic league tables and match
-                        results.</li>
-                    <li>Implemented a modern blue and yellow theme with responsive design and fan engagement features.
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Education -->
-            <h4 class="section-title">
-                <i class="bi bi-mortarboard"></i> Education
-            </h4>
-            <div class="exp-item">
-                <div class="exp-header">
-                    <div class="exp-role">Diploma in Software Development</div>
-                    <span class="exp-date">Expected 2026</span>
-                </div>
-                <div class="exp-company">Institute of Software Technologies</div>
-            </div>
-
-
-            <!-- Skills -->
-            <h4 class="section-title">
-                <i class="bi bi-lightning-charge"></i> Technical Skills
-            </h4>
-            <div class="skills-container">
-                <div class="skill-group">
-                    <h5>Frontend & Design</h5>
-                    <div class="skill-badges">
-                        <span class="skill-badge">HTML5 / CSS3</span>
-                        <span class="skill-badge">JavaScript (ES6+)</span>
-                        <span class="skill-badge">React.js</span>
-                        <span class="skill-badge">Bootstrap 5</span>
-                        <span class="skill-badge">UI/UX Design</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h5>Backend & Tools</h5>
-                    <div class="skill-badges">
-                        <span class="skill-badge">Node.js</span>
-                        <span class="skill-badge">PHP / MySQL</span>
-                        <span class="skill-badge">Git & GitHub</span>
-                        <span class="skill-badge">VS Code</span>
-                        <span class="skill-badge">EmailJS</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Key Competencies -->
-            <h4 class="section-title">
-                <i class="bi bi-check2-circle"></i> Key Competencies
-            </h4>
-            <div class="skill-badges">
-                <span class="skill-badge">Analytical Thinking</span>
-                <span class="skill-badge">Technical Documentation</span>
-                <span class="skill-badge">Problem Solving</span>
-                <span class="skill-badge">Team Collaboration</span>
-                <span class="skill-badge">Creative Writing</span>
-            </div>
-
+        <div class="skill-group">
+          <div class="skill-label">HTML / CSS</div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div>
         </div>
-    </div>
-</body>
+        <div class="skill-group">
+          <div class="skill-label">Laravel (PHP)</div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">Vue.js</div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">Node.js</div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">Flutter (Mobile)</div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:72%"></div></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">Firebase / Firestore</div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">MySQL / Databases</div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:68%"></div></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-label">REST APIs</div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:78%"></div></div>
+        </div>
+      </div>
 
+      <!-- Education -->
+      <div class="sidebar-section">
+        <h3>Education</h3>
+        <div class="edu-degree">Diploma in Software Development</div>
+        <div class="edu-school">IST – Institute of Software Technologies</div>
+        <div class="edu-year">Nairobi, Kenya</div>
+      </div>
+
+      <!-- Languages -->
+      <div class="sidebar-section">
+        <h3>Languages</h3>
+        <div class="lang-item">
+          <span>English</span><span class="lang-level">Proficient</span>
+        </div>
+        <div class="lang-item">
+          <span>Swahili</span><span class="lang-level">Native</span>
+        </div>
+      </div>
+
+      <!-- Soft Skills -->
+      <div class="sidebar-section">
+        <h3>Soft Skills</h3>
+        <div style="font-size:0.83rem; color:#444; line-height:2;">
+          🔹 Self-driven &amp; Independent<br>
+          🔹 Problem Solving<br>
+          🔹 Attention to Detail<br>
+          🔹 Fast Learner<br>
+          🔹 Remote Collaboration
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="main">
+
+      <!-- Summary -->
+      <div class="section summary">
+        <h2>Professional Summary</h2>
+        <p>
+          Passionate and self-motivated Junior Full-Stack Developer based in Nairobi, Kenya,
+          with hands-on experience building real-world web and mobile applications from the ground up.
+          Skilled in <strong>Laravel, Vue.js, Node.js, Flutter</strong> and modern frontend technologies,
+          with a proven ability to design, develop, and deploy complete solutions independently.
+          Eager to contribute to a dynamic team and grow within a fast-paced tech environment.
+        </p>
+      </div>
+
+      <!-- Projects -->
+      <div class="section">
+        <h2>Projects</h2>
+
+        <!-- ChamaHub -->
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-name">🏦 ChamaHub</div>
+            <a class="project-link" href="https://chama-hub-one.vercel.app/" target="_blank">🌐 Live Demo</a>
+          </div>
+          <p class="project-desc">
+            A web platform designed to digitise and streamline the management of <em>chamas</em>
+            (community savings groups) in Kenya. The app enables group members to track
+            contributions, manage finances, and coordinate group activities efficiently — bringing
+            transparency and structure to informal savings groups.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Laravel</span>
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">REST API</span>
+            <span class="tag">Vercel</span>
+          </div>
+          <div class="project-meta">Solo Project · Full-Stack · Deployed</div>
+        </div>
+
+        <!-- EventPro -->
+        <div class="project-card">
+          <div class="project-top">
+            <div class="project-name">🎟️ EventPro</div>
+            <a class="project-link" href="https://eventproagency-aec59.web.app" target="_blank">🌐 Live Demo</a>
+          </div>
+          <p class="project-desc">
+            A cross-platform event ticketing application built with Laravel (backend) and Flutter
+            (mobile). Users can browse upcoming events, purchase tickets directly in-app, and submit
+            requests to have their own events listed on the platform — creating a full marketplace
+            for event organizers and attendees.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Laravel</span>
+            <span class="tag">Flutter</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Firestore</span>
+            <span class="tag">Mobile App</span>
+            <span class="tag">REST API</span>
+          </div>
+          <div class="project-meta">Solo Project · Full-Stack · Mobile + Web · Deployed</div>
+        </div>
+
+      </div>
+
+      <!-- What I Bring -->
+      <div class="section">
+        <h2>What I Bring</h2>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div style="background:#f7f8fc; border-radius:8px; padding:12px 16px; font-size:0.84rem; border-left:3px solid #53d8fb;">
+            <strong>Full-Stack Capability</strong><br>
+            <span style="color:#555;">From database design to responsive UI, I handle the full development cycle.</span>
+          </div>
+          <div style="background:#f7f8fc; border-radius:8px; padding:12px 16px; font-size:0.84rem; border-left:3px solid #53d8fb;">
+            <strong>Mobile Development</strong><br>
+            <span style="color:#555;">Building cross-platform mobile apps with Flutter and Firebase.</span>
+          </div>
+          <div style="background:#f7f8fc; border-radius:8px; padding:12px 16px; font-size:0.84rem; border-left:3px solid #53d8fb;">
+            <strong>Deployment Experience</strong><br>
+            <span style="color:#555;">Shipped live products on Render and Firebase — not just local projects.</span>
+          </div>
+          <div style="background:#f7f8fc; border-radius:8px; padding:12px 16px; font-size:0.84rem; border-left:3px solid #53d8fb;">
+            <strong>Independent Builder</strong><br>
+            <span style="color:#555;">Both projects built solo, demonstrating ownership and initiative.</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- end .body -->
+
+  <!-- Footer -->
+  <div style="background:#1a1a2e; color:#8899aa; text-align:center; font-size:0.75rem; padding:12px;">
+    Erick Kelwa Vugono &nbsp;·&nbsp; erickkelwa9@gmail.com &nbsp;·&nbsp; Nairobi, Kenya
+  </div>
+
+</div><!-- end .page -->
+</body>
 </html>
